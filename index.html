@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Compass AI</title>
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== AUTH CONTAINER ===== -->
+  <div id="authContainer" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <i class="fas fa-compass" style="font-size: 2.2rem; color: #4169E1;"></i>
+        <h2>Career Compass AI</h2>
+        <p style="color: #64748b; font-size: 0.9rem;">Your career guide</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="loginEmail" placeholder="Email" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Password" required />
+        </div>
+        <button type="submit" class="auth-btn">Log In</button>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #334155;">
+          Don't have an account? <span id="showRegister" style="color: #4169E1; cursor: pointer; font-weight: 600;">Sign Up</span>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" style="display: none;">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="regName" placeholder="Full Name" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="regEmail" placeholder="Email" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="regPassword" placeholder="Password (min 4 chars)" required minlength="4" />
+        </div>
+        <button type="submit" class="auth-btn">Create Account</button>
+        <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #334155;">
+          Already have an account? <span id="showLogin" style="color: #4169E1; cursor: pointer; font-weight: 600;">Log In</span>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== CHAT APP ===== -->
+  <div id="chatApp" style="display: none;">
+    <div class="chat-app">
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="header-left">
+          <div class="avatar-icon"><i class="fas fa-compass"></i></div>
+          <div>
+            <span class="chat-title">Career Compass AI</span>
+            <span class="chat-sub" id="userGreeting">Welcome</span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-messages" id="chatMessages">
+        <!-- bot welcome will be injected by JS -->
+      </div>
+
+      <!-- Typing indicator -->
+      <div id="typingIndicator" class="typing-indicator" style="display: none;">
+        <span></span><span></span><span></span>
+        <span style="margin-left: 8px; font-size: 0.8rem; color: #475569;">Career Compass is thinking...</span>
+      </div>
+
+      <!-- Suggested questions (quick buttons) -->
+      <div class="suggestions" id="suggestionContainer">
+        <button class="suggestion-btn" data-question="Help me write my CV">📄 CV Help</button>
+        <button class="suggestion-btn" data-question="Interview preparation tips">🎤 Interview Tips</button>
+        <button class="suggestion-btn" data-question="Improve my LinkedIn profile">🌐 LinkedIn</button>
+        <button class="suggestion-btn" data-question="Career advice for students">🧭 Career Advice</button>
+        <button class="suggestion-btn" data-question="Programming skills to learn">💻 Programming</button>
+        <button class="suggestion-btn" data-question="I feel like giving up">💪 Motivation</button>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask me anything about careers..." autocomplete="off" />
+        <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+      <div class="footer-note">press Enter · your conversations are saved</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
